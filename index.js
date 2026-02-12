@@ -6,7 +6,6 @@ import preferOptionalBooleanProp from './rules/prefer-optional-boolean-prop.js';
 const plugin = {
     meta: {
         name: '@shrpne/eslint-plugin-vue-extra',
-        version: '0.1.0',
     },
     rules: {
         'no-falsy-default-with-optional-prop': noFalsyDefaultWithOptionalProp,
@@ -25,7 +24,30 @@ Object.assign(plugin.configs, {
         rules: {
             'vue/require-default-prop': 'off',
             'vue-extra/no-falsy-default-with-optional-prop': 'error',
+            'no-boolean-default-false': 'error',
+            'vue-extra/no-empty-defaults': 'error',
+        },
+    },
+    // Recommended to use with vue-extra/prefer-optional-boolean-prop
+    "recommended-optional-boolean": {
+        plugins: {
+            'vue-extra': plugin,
+        },
+        rules: {
+            'vue/require-default-prop': 'off',
+            'vue-extra/no-falsy-default-with-optional-prop': 'error',
             'vue-extra/prefer-optional-boolean-prop': ['error', { fixReferencedTypes: true }],
+            'vue-extra/no-empty-defaults': 'error',
+        },
+    },
+    // Recommended to use with vue/no-boolean-default
+    "recommended-no-boolean-default ": {
+        plugins: {
+            'vue-extra': plugin,
+        },
+        rules: {
+            'vue/require-default-prop': 'off',
+            'vue-extra/no-falsy-default-with-optional-prop': 'error',
             'vue-extra/no-empty-defaults': 'error',
         },
     },

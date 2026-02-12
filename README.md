@@ -96,7 +96,7 @@ When not to use:
 
 Generally `vue/no-boolean-default: "error"` is recommended to remove all boolean defaults. But if you want to keep `default: true` cases, this rule will help remove `false` defaults.
 
-Also, if you use `vueExtra.configs.recommended` preset, this case will be already covered:
+Also, if you already use `prefer-optional-boolean-prop` with `no-falsy-default-with-optional-prop`, then this case will be already covered:
 - `prefer-optional-boolean-prop` - makes boolean prop optional
 - `no-falsy-default-with-optional-prop` - removes falsy defaults for this optional prop
 
