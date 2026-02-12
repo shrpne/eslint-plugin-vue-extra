@@ -34,6 +34,28 @@ ruleTester.run('prefer-optional-boolean-prop', rule, {
             filename: fixtureFile,
             code: `withDefaults(defineProps<{ count: number }>(), {});`,
         },
+        {
+            filename: fixtureFile,
+            code: `withDefaults(defineProps<{ modelValue: boolean; count: number }>(), { count: 1 });`,
+        },
+        {
+            filename: fixtureFile,
+            code: `withDefaults(defineProps<{ modelValue: boolean; count: number }>(), { modelValue: false, count: 1 });`,
+        },
+        {
+            filename: fixtureFile,
+            code: `
+                defineEmits<{ (e: 'update:title', value: boolean): void }>();
+                withDefaults(defineProps<{ title: boolean; count: number }>(), { title: false, count: 1 });
+            `,
+        },
+        {
+            filename: fixtureFile,
+            code: `
+                defineEmits(['update:expanded']);
+                withDefaults(defineProps<{ expanded: boolean; count: number }>(), { expanded: false, count: 1 });
+            `,
+        },
     ],
     invalid: [
         {
