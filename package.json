@@ -9,6 +9,14 @@
     "vue",
     "typescript"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shrpne/eslint-plugin-vue-extra.git"
+  },
+  "homepage": "https://github.com/shrpne/eslint-plugin-vue-extra#readme",
+  "bugs": {
+    "url": "https://github.com/shrpne/eslint-plugin-vue-extra/issues"
+  },
   "type": "module",
   "main": "index.js",
   "exports": {

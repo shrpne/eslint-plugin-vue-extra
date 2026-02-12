@@ -36,7 +36,7 @@ The preset enables all rules from this plugin and disables `vue/require-default-
 
 ### `no-falsy-default-with-optional-prop`
 
-In TypeScript, optional props stay typed with `| undefined`; defaults like `undefined` (and often `false`) are usually noise.
+In TypeScript, optional props stay typed with `| undefined`; defaults like `undefined` and `false` are usually noise.
 
 Options:
 
@@ -50,8 +50,6 @@ Default:
 ['error', { disallow: ['undefined', 'false'] }]
 ```
 
-Before / after:
-
 ```ts
 // before
 withDefaults(defineProps<{
@@ -61,6 +59,7 @@ withDefaults(defineProps<{
     label: undefined,
     isVisible: false,
 });
+
 // after
 withDefaults(defineProps<{
     label?: string;
@@ -81,11 +80,10 @@ Options:
 By default, fixer only updates inline `defineProps<{ ... }>()`.  
 With `fixReferencedTypes: true`, it can also fix same-file referenced types (`defineProps<Props>()`).
 
-Before / after:
-
 ```ts
 // before
 withDefaults(defineProps<{ enabled: boolean }>(), {});
+
 // after
 withDefaults(defineProps<{ enabled?: boolean }>(), {});
 ```
@@ -107,8 +105,6 @@ Options: none.
 
 Fixer: removes the `false` entry from `withDefaults(...)`.
 
-Before / after:
-
 ```ts
 // before
 withDefaults(defineProps<{
@@ -118,6 +114,7 @@ withDefaults(defineProps<{
     enabled: false,
     showLabel: true,
 });
+
 // after
 withDefaults(defineProps<{
     enabled?: boolean;
@@ -135,15 +132,17 @@ Options: none.
 
 Fixer: rewrites to `defineProps(...)`.
 
-Before / after:
-
 ```ts
 // before
 withDefaults(
     defineProps<{ 
         foo?: string
-    }>(), {}
+    }>(),
+    {}
 );
+
 // after
-defineProps<{ foo?: string }>();
+defineProps<{
+    foo?: string
+}>();
 ```
