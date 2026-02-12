@@ -358,14 +358,11 @@ const rule = {
                 );
 
                 for (const violation of violations) {
-                    const fix = violations.length > 1
-                        ? sharedFix
-                        : buildRemovePropertyFix(context.sourceCode, violation.prop);
                     context.report({
                         node: violation.prop.value,
                         messageId: 'disallowedDefault',
                         data: { name: violation.name, value: formatValue(violation.prop.value) },
-                        fix,
+                        fix: sharedFix || null,
                     });
                 }
             },

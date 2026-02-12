@@ -84,7 +84,7 @@ ruleTester.run('no-falsy-default-with-optional-prop', rule, {
         {
             filename: fixtureFile,
             code: `withDefaults(defineProps<{ foo: string; bar?: boolean; baz: number }>(), { foo: 'x', bar: false, baz: 1 });`,
-            output: `withDefaults(defineProps<{ foo: string; bar?: boolean; baz: number }>(), { foo: 'x',  baz: 1 });`,
+            output: `withDefaults(defineProps<{ foo: string; bar?: boolean; baz: number }>(), { foo: 'x', baz: 1 });`,
             errors: [{ messageId: 'disallowedDefault', data: { name: 'bar', value: '`false`' } }],
         },
         {

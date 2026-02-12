@@ -1,6 +1,6 @@
 {
   "name": "@shrpne/eslint-plugin-vue-extra",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Extra ESLint rules for Vue projects",
   "license": "MIT",
   "keywords": [

@@ -241,14 +241,11 @@ const rule = {
                 );
 
                 for (const violation of violations) {
-                    const removeFix = violations.length > 1
-                        ? sharedFix
-                        : buildRemovePropertyFix(context.sourceCode, violation.prop);
                     context.report({
                         node: violation.prop.value,
                         messageId: 'noFalseDefault',
                         data: { name: violation.name },
-                        fix: removeFix || null,
+                        fix: sharedFix || null,
                     });
                 }
             },

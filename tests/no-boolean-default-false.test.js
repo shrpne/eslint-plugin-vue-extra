@@ -61,7 +61,7 @@ ruleTester.run('no-boolean-default-false', rule, {
         {
             filename: fixtureFile,
             code: `withDefaults(defineProps<{ enabled: boolean; count: number }>(), { enabled: false, count: 1 });`,
-            output: `withDefaults(defineProps<{ enabled: boolean; count: number }>(), {  count: 1 });`,
+            output: `withDefaults(defineProps<{ enabled: boolean; count: number }>(), { count: 1 });`,
             errors: [{ messageId: 'noFalseDefault', data: { name: 'enabled' } }],
         },
         {
