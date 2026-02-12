@@ -93,6 +93,41 @@ ruleTester.run('no-falsy-default-with-optional-prop', rule, {
             output: `const x = withDefaults(defineProps<{ foo?: string }>(), {}); const y = 1;`,
             errors: [{ messageId: 'disallowedDefault', data: { name: 'foo', value: '`undefined`' } }],
         },
+        {
+            filename: fixtureFile,
+            code: `
+                withDefaults(defineProps<{
+                    textValue?: string;
+                    flagA?: boolean;
+                    flagB?: boolean;
+                    flagC?: boolean;
+                    computeFlag?: () => boolean;
+                }>(), {
+                    textValue: "",
+                    flagA: false,
+                    flagB: false,
+                    flagC: false,
+                    computeFlag: () => false,
+                });
+            `,
+            output: `
+                withDefaults(defineProps<{
+                    textValue?: string;
+                    flagA?: boolean;
+                    flagB?: boolean;
+                    flagC?: boolean;
+                    computeFlag?: () => boolean;
+                }>(), {
+                    textValue: "",
+                    computeFlag: () => false,
+                });
+            `,
+            errors: [
+                { messageId: 'disallowedDefault', data: { name: 'flagA', value: '`false`' } },
+                { messageId: 'disallowedDefault', data: { name: 'flagB', value: '`false`' } },
+                { messageId: 'disallowedDefault', data: { name: 'flagC', value: '`false`' } },
+            ],
+        },
     ],
 });
 

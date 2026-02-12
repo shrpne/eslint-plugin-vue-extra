@@ -72,6 +72,40 @@ function isWithDefaultsCall(node) {
     );
 }
 
+function expandRemovalToWholeLine(sourceCode, start, end) {
+    const text = sourceCode.text;
+
+    let lineStart = start;
+    while (lineStart > 0 && text[lineStart - 1] !== '\n' && text[lineStart - 1] !== '\r') {
+        lineStart -= 1;
+    }
+
+    const prefix = text.slice(lineStart, start);
+    if (!/^[ \t]*$/.test(prefix)) {
+        return [start, end];
+    }
+
+    let lineEnd = end;
+    while (lineEnd < text.length && text[lineEnd] !== '\n' && text[lineEnd] !== '\r') {
+        lineEnd += 1;
+    }
+
+    const suffix = text.slice(end, lineEnd);
+    if (!/^[ \t]*$/.test(suffix)) {
+        return [start, end];
+    }
+
+    if (lineEnd < text.length) {
+        if (text[lineEnd] === '\r' && text[lineEnd + 1] === '\n') {
+            lineEnd += 2;
+        } else {
+            lineEnd += 1;
+        }
+    }
+
+    return [lineStart, lineEnd];
+}
+
 function buildRemovePropertyFix(sourceCode, prop) {
     const parent = prop.parent;
     if (!parent || parent.type !== 'ObjectExpression') {
@@ -92,7 +126,14 @@ function buildRemovePropertyFix(sourceCode, prop) {
             return null;
         }
 
-        return (fixer) => fixer.removeRange([prop.range[0], tokenAfterProp.range[1]]);
+        return (fixer) => {
+            const [start, end] = expandRemovalToWholeLine(
+                sourceCode,
+                prop.range[0],
+                tokenAfterProp.range[1]
+            );
+            return fixer.removeRange([start, end]);
+        };
     }
 
     const hasPrev = index > 0;
@@ -109,10 +150,59 @@ function buildRemovePropertyFix(sourceCode, prop) {
     }
 
     if (tokenAfterProp && tokenAfterProp.value === ',') {
-        return (fixer) => fixer.removeRange([prop.range[0], tokenAfterProp.range[1]]);
+        return (fixer) => {
+            const [start, end] = expandRemovalToWholeLine(
+                sourceCode,
+                prop.range[0],
+                tokenAfterProp.range[1]
+            );
+            return fixer.removeRange([start, end]);
+        };
     }
 
     return (fixer) => fixer.remove(prop);
+}
+
+function getLineIndent(text, index) {
+    let lineStart = index;
+    while (lineStart > 0 && text[lineStart - 1] !== '\n' && text[lineStart - 1] !== '\r') {
+        lineStart -= 1;
+    }
+
+    let cursor = lineStart;
+    while (cursor < text.length && (text[cursor] === ' ' || text[cursor] === '\t')) {
+        cursor += 1;
+    }
+
+    return text.slice(lineStart, cursor);
+}
+
+function buildReplaceObjectWithoutPropertiesFix(sourceCode, objectNode, propsToRemove) {
+    if (!objectNode || objectNode.type !== 'ObjectExpression') return null;
+    if (!propsToRemove || propsToRemove.size === 0) return null;
+
+    const remaining = objectNode.properties.filter((prop) => !propsToRemove.has(prop));
+    if (remaining.length === objectNode.properties.length) return null;
+
+    if (remaining.length === 0) {
+        return (fixer) => fixer.replaceText(objectNode, '{}');
+    }
+
+    const objectText = sourceCode.getText(objectNode);
+    const isMultiline = objectText.includes('\n') || objectText.includes('\r');
+
+    if (!isMultiline) {
+        const content = remaining.map((prop) => sourceCode.getText(prop)).join(', ');
+        return (fixer) => fixer.replaceText(objectNode, `{ ${content} }`);
+    }
+
+    const fullText = sourceCode.text;
+    const objectIndent = getLineIndent(fullText, objectNode.range[0]);
+    const propertyIndent = getLineIndent(fullText, remaining[0].range[0]) || `${objectIndent}    `;
+    const lines = remaining.map((prop) => `${propertyIndent}${sourceCode.getText(prop)},`);
+    const replacement = `{\n${lines.join('\n')}\n${objectIndent}}`;
+
+    return (fixer) => fixer.replaceText(objectNode, replacement);
 }
 
 /**
@@ -240,6 +330,7 @@ const rule = {
                 const optionalProps = getOptionalPropNamesFromDefineProps(context, firstArg);
                 if (!optionalProps) return;
 
+                const violations = [];
                 for (const prop of secondArg.properties) {
                     if (prop.type !== 'Property') continue;
                     if (prop.computed) continue; // ignore computed keys
@@ -253,14 +344,29 @@ const rule = {
 
                     // If the default value is disallowed, report
                     if (isDisallowedValue(prop.value, disallow)) {
-                        const fix = buildRemovePropertyFix(context.sourceCode, prop);
-                        context.report({
-                            node: prop.value,
-                            messageId: 'disallowedDefault',
-                            data: { name, value: formatValue(prop.value) },
-                            fix,
-                        });
+                        violations.push({ prop, name });
                     }
+                }
+
+                if (violations.length === 0) return;
+
+                const allPropsToRemove = new Set(violations.map((violation) => violation.prop));
+                const sharedFix = buildReplaceObjectWithoutPropertiesFix(
+                    context.sourceCode,
+                    secondArg,
+                    allPropsToRemove
+                );
+
+                for (const violation of violations) {
+                    const fix = violations.length > 1
+                        ? sharedFix
+                        : buildRemovePropertyFix(context.sourceCode, violation.prop);
+                    context.report({
+                        node: violation.prop.value,
+                        messageId: 'disallowedDefault',
+                        data: { name: violation.name, value: formatValue(violation.prop.value) },
+                        fix,
+                    });
                 }
             },
         };
