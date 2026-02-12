@@ -23,8 +23,8 @@ Object.assign(plugin.configs, {
         },
         rules: {
             'vue/require-default-prop': 'off',
-            'vue-extra/no-falsy-default-with-optional-prop': 'error',
-            'no-boolean-default-false': 'error',
+            'vue-extra/no-falsy-default-with-optional-prop': ['error', { disallow: ['undefined'] }],
+            'vue-extra/no-boolean-default-false': 'error',
             'vue-extra/no-empty-defaults': 'error',
         },
     },

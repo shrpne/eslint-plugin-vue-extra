@@ -283,7 +283,7 @@ const rule = {
         ],
         messages: {
             disallowedDefault:
-                'Optional prop "{{name}}" must not be defaulted to {{value}}.',
+                'Optional prop "{{name}}" should not be defaulted to {{value}}. It\'s considered redundant.',
             requiresTypeInfo:
                 '@shrpne/vue-extra/no-falsy-default-with-optional-prop requires type information. Configure @typescript-eslint/parser with parserOptions.project.',
         },
