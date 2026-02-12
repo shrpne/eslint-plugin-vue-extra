@@ -1,0 +1,39 @@
+{
+  "name": "@shrpne/eslint-plugin-vue-extra",
+  "version": "0.1.0",
+  "description": "Extra ESLint rules for Vue projects",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "rules",
+    "README.md"
+  ],
+  "scripts": {
+    "publish": "npm publish --access public",
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "vue",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
