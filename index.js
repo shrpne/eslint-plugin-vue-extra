@@ -23,30 +23,6 @@ Object.assign(plugin.configs, {
         },
         rules: {
             'vue/require-default-prop': 'off',
-            'vue-extra/no-falsy-default-with-optional-prop': ['error', { disallow: ['undefined'] }],
-            'vue-extra/no-boolean-default-false': 'error',
-            'vue-extra/no-empty-defaults': 'error',
-        },
-    },
-    // Recommended to use with vue-extra/prefer-optional-boolean-prop
-    "recommended-optional-boolean": {
-        plugins: {
-            'vue-extra': plugin,
-        },
-        rules: {
-            'vue/require-default-prop': 'off',
-            'vue-extra/no-falsy-default-with-optional-prop': 'error',
-            'vue-extra/prefer-optional-boolean-prop': ['error', { fixReferencedTypes: true }],
-            'vue-extra/no-empty-defaults': 'error',
-        },
-    },
-    // Recommended to use with vue/no-boolean-default
-    "recommended-no-boolean-default ": {
-        plugins: {
-            'vue-extra': plugin,
-        },
-        rules: {
-            'vue/require-default-prop': 'off',
             'vue-extra/no-falsy-default-with-optional-prop': 'error',
             'vue-extra/no-empty-defaults': 'error',
         },

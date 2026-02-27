@@ -90,13 +90,15 @@ withDefaults(defineProps<{ enabled?: boolean }>(), {});
 
 ### `no-boolean-default-false`
 
-This rule focuses on reducing noise by removing redundant `false` defaults. It's related to `vue/no-boolean-default`, but serves a different goal, `vue/no-boolean-default` focuses on HTML-compatibility disallowing `default: true` behavior, while this rule does nothing for `default: true` cases. So `"vue/no-boolean-default": ["error", "default-false"]` acts opposite to this rule.
+This rule focuses on reducing noise by removing redundant `false` defaults.
+
+Relation to `vue/no-boolean-default`: `vue/no-boolean-default` serves a different goal - it focuses on HTML-compatibility disallowing `default: true`, while this rule does nothing for `default: true` cases.
 
 When not to use:
 
 Generally `vue/no-boolean-default: "error"` is recommended to remove all boolean defaults. But if you want to keep `default: true` cases, this rule will help remove `false` defaults.
 
-Also, if you already use `prefer-optional-boolean-prop` with `no-falsy-default-with-optional-prop`, then this case will be already covered:
+Don't use `no-boolean-default-false` if you already use `prefer-optional-boolean-prop` with `no-falsy-default-with-optional-prop` - this case will be already covered:
 - `prefer-optional-boolean-prop` - makes boolean prop optional
 - `no-falsy-default-with-optional-prop` - removes falsy defaults for this optional prop
 

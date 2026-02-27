@@ -2,7 +2,6 @@ import ts from 'typescript';
 
 /**
  * Default disallowed values.
- * Note: user asked for undefined and false; null is included by default because it’s also commonly “falsy default”.
  */
 const DEFAULT_DISALLOW = ['undefined', 'false'];
 
