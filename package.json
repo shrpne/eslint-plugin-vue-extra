@@ -1,6 +1,6 @@
 {
   "name": "@shrpne/eslint-plugin-vue-extra",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Extra ESLint rules for Vue projects",
   "license": "MIT",
   "keywords": [
@@ -36,11 +36,11 @@
   },
   "devDependencies": {
     "@typescript-eslint/parser": "^8.0.0",
-    "eslint": "^9.0.0",
+    "eslint": "^9.0.0 || ^10.0.0",
     "typescript": "^5.0.0"
   },
   "peerDependencies": {
-    "eslint": "^9.0.0",
+    "eslint": "^9.0.0 || ^10.0.0",
     "@typescript-eslint/parser": "^8.0.0",
     "typescript": "^5.0.0"
   }
